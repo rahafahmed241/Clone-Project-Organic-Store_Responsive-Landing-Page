@@ -223,12 +223,14 @@ body{
     justify-content: space-between;
     gap: 16px;
     position: relative;
+    height: 100%;
 }
 .farm_img{
-    position: absolute;
-    right: 16px;
-    bottom: 10px;
-    /* align-self: end; */
+    /* inside the card's flex row so it never covers the text */
+    width: clamp(90px, 28%, 150px);
+    height: auto;
+    flex-shrink: 0;
+    align-self: flex-end;
 }
 .fresh_card{
     color: black;
@@ -240,7 +242,7 @@ body{
     justify-content: space-between;
     gap: 16px;
     position: relative;
-    margin-top: 1px;
+    height: 100%;
 }
 .fresh_img{
     position: absolute;
@@ -258,14 +260,13 @@ body{
     justify-content: space-between;
     gap: 16px;
     position: relative;
-    margin-top: 1px;
-    margin-bottom: 60px;
+    height: 100%;
 }
 .organic_img{
-    position: absolute;
-    right: 10px;
-    bottom: 10px;
-    /* align-self: end; */
+    width: clamp(90px, 28%, 130px);
+    height: auto;
+    flex-shrink: 0;
+    align-self: flex-end;
 }
 .offer{
     background-color: black;
@@ -282,6 +283,9 @@ body{
     
 
 }
+.text-offer{
+    font-size: clamp(1.4rem, 1rem + 1.8vw, 2.5rem);
+}
 .triangle{
     position: absolute;
     bottom: -42px;
@@ -294,9 +298,7 @@ body{
     .offer{
         padding: 60px 30px;
     }
-    .text-offer{
-        font-size: 40px;
-    }
+
 }
 .try{
     background-color: rgba(251, 248, 248, 0.938);
@@ -307,23 +309,25 @@ body{
     padding-bottom: 30px;
 }
 .review1{
+    width: 100%;
+    max-width: 380px;
     padding: 20px;
     border-radius: 8px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-
 }
 .stars{
     font-size: 12px;
 }
 .deal{
     color: white;
-    background-image: linear-gradient(rgba(21, 20, 20, 0.714)), url(./media/imgi_70_sydney-rae-668606-unsplash.jpg);
+    background-image: linear-gradient(rgba(21, 20, 20, 0.714), rgba(21, 20, 20, 0.714)), url(./media/imgi_70_sydney-rae-668606-unsplash.jpg);
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
-    height: 100%;
+    width: 100%;
+    max-width: 400px;
     padding: 30px;
     border-radius: 8px;
     display: flex;
@@ -332,7 +336,7 @@ body{
     transition: ease 2s ;
 }
 .deal:hover{
-    background-image: linear-gradient(rgba(21, 20, 20, 0.879)) , url(./media/imgi_70_sydney-rae-668606-unsplash.jpg);
+    background-image: linear-gradient(rgba(21, 20, 20, 0.879), rgba(21, 20, 20, 0.879)), url(./media/imgi_70_sydney-rae-668606-unsplash.jpg);
     
 }
 
@@ -341,20 +345,13 @@ body{
 }
 @media(min-width:992px){
     .deal{
-        padding-top: 100px;
-        padding-bottom: 40px;
-        padding-left: 40px;
-        padding-right: 40px;
-        margin-bottom: 0;
-        margin: 0 60px;
+        padding: 80px 28px 40px;
+        min-height: 440px;
         font-size: 16px;
-        width: 360px;
     }
     .review1{
-        height: 360px;
-        width: 340px;
-        padding: 50px 35px;
-
+        min-height: 360px;
+        padding: 40px 28px;
     }
     .stars{
         font-size: 15px ;
@@ -373,6 +370,9 @@ body{
 .footer-text{
     color: white;
 }
+.brand-logo{
+    max-width: 120px;
+}
 .footer{
     background-color: black;
     margin-bottom: 0px;
@@ -386,4 +386,22 @@ ul a:hover{
 }
 .social-icons{
     filter: brightness(0) invert(1);
+}
+
+/* ---------- in-between screen sizes ---------- */
+@media (min-width: 768px) and (max-width: 991.98px){
+    .header-links a{
+        font-size: 15px;
+    }
+    .nav-price{
+        font-size: 15px;
+    }
+}
+@media (min-width: 992px) and (max-width: 1199.98px){
+    .cardsec2{
+        padding: 1rem !important;
+    }
+    .deal1{
+        font-size: 1.5rem;
+    }
 }
