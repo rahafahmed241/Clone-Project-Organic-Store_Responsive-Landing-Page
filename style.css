@@ -209,6 +209,20 @@ body{
     margin-top: 30px;
     
 }
+.farm_text, .organic_text{
+    min-width: 0;
+}
+.farm_card .sec5-btn, .fresh_card .sec5-btn, .organic_card .sec5-btn{
+    max-width: 100%;
+}
+@media (max-width: 400px){
+    .farm_card, .fresh_card, .organic_card{
+        padding: 20px 16px;
+    }
+    .farm_img, .organic_img{
+        width: 80px;
+    }
+}
 .sec5-btn:hover{
     background-color: rgb(143, 180, 69);
     
